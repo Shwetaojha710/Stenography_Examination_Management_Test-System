@@ -1,0 +1,115 @@
+<section class="page">
+  @if (loading) {
+    <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+  } @else if (errorMessage && !demo) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else if (demo) {
+    <mat-card class="card">
+      <h1>Demo audio</h1>
+      <p class="lead">
+        Listen to the complete demo audio to confirm that sound is working on this system.
+        You cannot skip this step.
+      </p>
+
+      <div class="identity">
+        @if (demo.candidate.photoPath) {
+          <img class="photo" [src]="demo.candidate.photoPath" [alt]="demo.candidate.fullName" />
+        } @else {
+          <div class="photo photo--empty" aria-hidden="true">
+            <mat-icon>person</mat-icon>
+          </div>
+        }
+        <div>
+          <h2>{{ demo.candidate.fullName }}</h2>
+          <p>{{ demo.candidate.rollNumber }}</p>
+        </div>
+      </div>
+
+      <dl class="details">
+        <div>
+          <dt>Roll number</dt>
+          <dd>{{ demo.candidate.rollNumber }}</dd>
+        </div>
+        <div>
+          <dt>Candidate name</dt>
+          <dd>{{ demo.candidate.fullName }}</dd>
+        </div>
+        <div>
+          <dt>Father name</dt>
+          <dd>{{ demo.candidate.fatherName || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Exam name</dt>
+          <dd>{{ demo.candidate.exam?.name || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Language</dt>
+          <dd>{{ demo.candidate.language || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Typing font</dt>
+          <dd>{{ demo.candidate.typingFont || '—' }}</dd>
+        </div>
+      </dl>
+
+      @if (!demo.audio) {
+        <p class="error">Demo audio has not been uploaded for this examination. Contact the invigilator.</p>
+      } @else {
+        <div class="player">
+          <audio
+            #player
+            [src]="demo.audio.filePath"
+            preload="metadata"
+            (loadedmetadata)="onLoadedMetadata(player)"
+            (timeupdate)="onTimeUpdate(player)"
+            (seeking)="onSeeking(player)"
+            (ended)="onEnded()"
+            (play)="onPlay()"
+            (pause)="onPause()"
+          ></audio>
+
+          <div class="player-controls">
+            <button
+              mat-fab
+              color="primary"
+              type="button"
+              (click)="togglePlayback(player)"
+              [attr.aria-label]="playing ? 'Pause demo audio' : 'Play demo audio'"
+            >
+              <mat-icon>{{ playing ? 'pause' : 'play_arrow' }}</mat-icon>
+            </button>
+            <div class="progress">
+              <mat-progress-bar mode="determinate" [value]="progressPercent"></mat-progress-bar>
+              <div class="times">
+                <span>Progress: {{ currentTimeLabel }}</span>
+                <span>Duration: {{ durationLabel }}</span>
+              </div>
+            </div>
+          </div>
+          <p class="hint">
+            @if (canConfirmAudio) {
+              Demo audio completed. Confirm that the audio is clearly audible to continue.
+            } @else {
+              Play the full demo. Seeking ahead is disabled.
+            }
+          </p>
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="continue()">
+        <mat-checkbox formControlName="confirmed">
+          I confirm that the audio is clearly audible.
+        </mat-checkbox>
+        @if (form.controls.confirmed.value && !canConfirmAudio) {
+          <p class="error">Listen to the complete demo audio before confirming.</p>
+        }
+        @if (errorMessage) {
+          <p class="error">{{ errorMessage }}</p>
+        }
+        <button mat-flat-button color="primary" type="submit" [disabled]="!canContinue">
+          {{ submitting ? 'Saving...' : 'Continue' }}
+        </button>
+      </form>
+    </mat-card>
+  }
+</section>

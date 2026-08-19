@@ -1,0 +1,139 @@
+.page {
+  padding: 1.5rem;
+}
+
+.page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.6rem;
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, #2e7d32 16%, transparent);
+  color: #1b5e20;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.live--off {
+  background: color-mix(in srgb, #ef6c00 16%, transparent);
+  color: #e65100;
+}
+
+.live__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 0 currentColor;
+  animation: pulse 1.6s ease-out infinite;
+}
+
+.live--off .live__dot {
+  animation: none;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(46 125 50 / 45%);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgb(46 125 50 / 0%);
+  }
+}
+
+.filters {
+  margin-bottom: 1rem;
+  padding: 1rem 1rem 0.25rem;
+
+  form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+  }
+}
+
+.table-card {
+  overflow: auto;
+}
+
+.loading,
+.empty {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.remaining {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.status--not-started {
+  background: color-mix(in srgb, #607d8b 16%, transparent);
+  color: #37474f;
+}
+
+.status--ready {
+  background: color-mix(in srgb, #1565c0 16%, transparent);
+  color: #0d47a1;
+}
+
+.status--dictation {
+  background: color-mix(in srgb, #6a1b9a 16%, transparent);
+  color: #4a148c;
+}
+
+.status--transcription {
+  background: color-mix(in srgb, #ef6c00 16%, transparent);
+  color: #e65100;
+}
+
+.status--review {
+  background: color-mix(in srgb, #00838f 16%, transparent);
+  color: #006064;
+}
+
+.status--submitted {
+  background: color-mix(in srgb, #2e7d32 16%, transparent);
+  color: #1b5e20;
+}
+
+.status--technical-hold {
+  background: color-mix(in srgb, #c62828 16%, transparent);
+  color: #8e0000;
+}
+
+@media (max-width: 900px) {
+  .filters form {
+    grid-template-columns: 1fr 1fr;
+  }
+}

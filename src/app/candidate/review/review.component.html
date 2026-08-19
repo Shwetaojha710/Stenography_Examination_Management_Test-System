@@ -1,0 +1,60 @@
+@if (loading) {
+  <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+} @else if (errorMessage && !config) {
+  <p class="error page-error">{{ errorMessage }}</p>
+} @else if (config) {
+  <section class="screen">
+    <header class="identity">
+      @if (config.candidate.photoPath) {
+        <img class="photo" [src]="config.candidate.photoPath" [alt]="config.candidate.fullName" />
+      } @else {
+        <div class="photo photo--empty" aria-hidden="true">
+          <mat-icon>person</mat-icon>
+        </div>
+      }
+      <dl class="meta">
+        <div>
+          <dt>Candidate name</dt>
+          <dd>{{ config.candidate.fullName }}</dd>
+        </div>
+        <div>
+          <dt>Father name</dt>
+          <dd>{{ config.candidate.fatherName || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Roll number</dt>
+          <dd>{{ config.candidate.rollNumber }}</dd>
+        </div>
+        <div>
+          <dt>Exam name</dt>
+          <dd>{{ config.candidate.exam?.name || '—' }}</dd>
+        </div>
+      </dl>
+      <div class="timer" aria-live="polite">
+        <span>Review time</span>
+        <strong>{{ remainingLabel }}</strong>
+        @if (connectionLabel) {
+          <em class="timer-status">{{ connectionLabel }}</em>
+        }
+      </div>
+    </header>
+
+    <p class="banner">Review only — typing and editing are locked. The exam will be submitted automatically.</p>
+
+    <div
+      class="transcript"
+      role="article"
+      aria-readonly="true"
+      [style.font-family]="selectedFont?.fontFamily"
+      [attr.lang]="selectedFont?.id === 'krutidev010' ? 'en' : 'hi'"
+    >{{ config.content || 'No transcription was entered.' }}</div>
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <footer class="footer">
+      <span>{{ submitting ? 'Submitting...' : 'Automatic submission when review time ends' }}</span>
+    </footer>
+  </section>
+}

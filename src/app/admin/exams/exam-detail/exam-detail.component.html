@@ -1,0 +1,39 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>Exam details</h1>
+      <p>View exam configuration, durations, and status.</p>
+    </div>
+    <div class="page__actions">
+      <a mat-stroked-button routerLink="/admin/exams">Back to list</a>
+      @if (exam) {
+        <a mat-stroked-button [routerLink]="['/admin/exams/edit', exam.id]">Edit</a>
+        <button mat-flat-button [color]="exam.isActive ? 'warn' : 'primary'" type="button" (click)="toggleActive()">
+          {{ exam.isActive ? 'Deactivate' : 'Activate' }}
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (loading) {
+    <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+  } @else if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else if (exam) {
+    <mat-card>
+      <h2>{{ exam.name }}</h2>
+      <p class="muted">{{ exam.code }}</p>
+      <span class="status" [class.status--inactive]="!exam.isActive">{{ exam.status | titlecase }}</span>
+      <dl class="details">
+        <div><dt>Exam date</dt><dd>{{ exam.examDate || '—' }}</dd></div>
+        <div><dt>Language</dt><dd>{{ exam.language }}</dd></div>
+        <div><dt>Typing font</dt><dd>{{ exam.typingFont }}</dd></div>
+        <div><dt>Dictation speed</dt><dd>{{ exam.dictationSpeedWpm }} WPM</dd></div>
+        <div><dt>Dictation duration</dt><dd>{{ exam.dictationDurationMinutes }} minutes</dd></div>
+        <div><dt>Transcription duration</dt><dd>{{ exam.transcriptionDurationMinutes }} minutes</dd></div>
+        <div><dt>Review duration</dt><dd>{{ exam.reviewDurationMinutes }} minutes</dd></div>
+        <div><dt>Status</dt><dd>{{ exam.status | titlecase }}</dd></div>
+      </dl>
+    </mat-card>
+  }
+</section>

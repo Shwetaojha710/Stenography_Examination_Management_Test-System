@@ -1,0 +1,50 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>{{ isEdit ? 'Edit system' : 'Create system' }}</h1>
+      <p>Configure system number, seat, IP address, and status.</p>
+    </div>
+    <a mat-stroked-button routerLink="/admin/systems">Back to list</a>
+  </header>
+  <mat-card>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Lab</mat-label>
+          <mat-select formControlName="labId">
+            @for (lab of labs; track lab.id) {
+              <mat-option [value]="lab.id">{{ lab.name }} ({{ lab.code }})</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>System number</mat-label>
+          <input matInput formControlName="systemNumber" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Seat number</mat-label>
+          <input matInput formControlName="seatNumber" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>IP address</mat-label>
+          <input matInput formControlName="ipAddress" placeholder="10.0.1.11" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            @for (status of statuses; track status) {
+              <mat-option [value]="status">{{ status }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      @if (errorMessage) { <p class="error">{{ errorMessage }}</p> }
+      <div class="actions">
+        <a mat-button routerLink="/admin/systems">Cancel</a>
+        <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+          {{ saving ? 'Saving...' : isEdit ? 'Save changes' : 'Create system' }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</section>

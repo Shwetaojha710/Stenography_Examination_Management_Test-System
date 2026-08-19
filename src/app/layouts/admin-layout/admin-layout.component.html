@@ -1,0 +1,64 @@
+<mat-sidenav-container class="admin-shell">
+  <mat-sidenav class="admin-sidenav" opened mode="side">
+    <div class="admin-brand">
+      <mat-icon aria-hidden="true">admin_panel_settings</mat-icon>
+      <div>
+        <strong>SEMS Admin</strong>
+        <span>Examination Control</span>
+      </div>
+    </div>
+
+    <mat-nav-list>
+      @for (item of navItems; track item.path) {
+        <a
+          mat-list-item
+          [routerLink]="item.path"
+          routerLinkActive="admin-nav-active"
+        >
+          <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="admin-main">
+    <mat-toolbar class="admin-header">
+      <span class="admin-header__title">Stenography Examination System</span>
+
+      @if (currentUser$ | async; as user) {
+        <button
+          mat-button
+          class="admin-profile"
+          [matMenuTriggerFor]="profileMenu"
+          type="button"
+        >
+          <span class="admin-avatar">{{ user.name | initials }}</span>
+          <span class="admin-profile__meta">
+            <strong>{{ user.name }}</strong>
+            <small>{{ user.email }}</small>
+          </span>
+          <mat-icon>expand_more</mat-icon>
+        </button>
+
+        <mat-menu #profileMenu="matMenu">
+          <button mat-menu-item type="button" disabled>
+            <span class="admin-menu-user">
+              <strong>{{ user.name }}</strong>
+              <small>{{ user.role | titlecase }}</small>
+            </span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item type="button" (click)="logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Logout</span>
+          </button>
+        </mat-menu>
+      }
+    </mat-toolbar>
+
+    <div class="admin-content">
+      <router-outlet />
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

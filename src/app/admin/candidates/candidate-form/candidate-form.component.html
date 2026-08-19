@@ -1,0 +1,124 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>{{ isEdit ? 'Edit candidate' : 'Add candidate' }}</h1>
+      <p>Enter candidate details, assignment, and photo.</p>
+    </div>
+    <a mat-stroked-button routerLink="/admin/candidates">Back to list</a>
+  </header>
+
+  <mat-card>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="photo-row">
+        @if (photoPreview) {
+          <img class="photo" [src]="photoPreview" alt="Candidate photo" />
+        } @else {
+          <div class="photo photo--empty">
+            <mat-icon>photo_camera</mat-icon>
+          </div>
+        }
+        <div>
+          <button mat-stroked-button type="button" (click)="photoInput.click()">
+            <mat-icon>upload</mat-icon>
+            Upload photo
+          </button>
+          <p class="hint">JPG, PNG, or WEBP. Maximum 2 MB.</p>
+          <input #photoInput type="file" accept="image/jpeg,image/png,image/webp" hidden (change)="onPhotoSelected($event)" />
+        </div>
+      </div>
+
+      <div class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Roll number</mat-label>
+          <input matInput formControlName="rollNumber" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Registration number</mat-label>
+          <input matInput formControlName="registrationNumber" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Candidate name</mat-label>
+          <input matInput formControlName="fullName" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Father name</mat-label>
+          <input matInput formControlName="fatherName" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Date of birth</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="dateOfBirth" />
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Language</mat-label>
+          <mat-select formControlName="language">
+            <mat-option value="">Select language</mat-option>
+            @for (language of options?.languages || []; track language) {
+              <mat-option [value]="language">{{ language }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Typing font</mat-label>
+          <mat-select formControlName="typingFont">
+            <mat-option value="">Select font</mat-option>
+            @for (font of options?.typingFonts || []; track font) {
+              <mat-option [value]="font">{{ font }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option value="active">Active</mat-option>
+            <mat-option value="inactive">Inactive</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Batch</mat-label>
+          <mat-select formControlName="batchId" (selectionChange)="onBatchChange($event.value)">
+            <mat-option value="">Unassigned</mat-option>
+            @for (batch of options?.batches || []; track batch.id) {
+              <mat-option [value]="batch.id">{{ batch.name }} ({{ batch.code }})</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Lab</mat-label>
+          <mat-select formControlName="labId">
+            <mat-option value="">Unassigned</mat-option>
+            @for (lab of options?.labs || []; track lab.id) {
+              <mat-option [value]="lab.id">{{ lab.name }} ({{ lab.code }})</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Seat number</mat-label>
+          <input matInput formControlName="seatNumber" />
+        </mat-form-field>
+      </div>
+
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+
+      <div class="actions">
+        <a mat-button routerLink="/admin/candidates">Cancel</a>
+        <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+          {{ saving ? 'Saving...' : isEdit ? 'Save changes' : 'Add candidate' }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</section>

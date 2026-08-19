@@ -1,0 +1,80 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>{{ isEdit ? 'Edit exam' : 'Create exam' }}</h1>
+      <p>Configure language, typing font, dictation speed, and durations.</p>
+    </div>
+    <a mat-stroked-button routerLink="/admin/exams">Back to list</a>
+  </header>
+
+  <mat-card>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Exam name</mat-label>
+          <input matInput formControlName="name" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Exam date</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="examDate" />
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Language</mat-label>
+          <mat-select formControlName="language">
+            @for (language of options?.languages || []; track language) {
+              <mat-option [value]="language">{{ language }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Typing font</mat-label>
+          <mat-select formControlName="typingFont">
+            @for (font of options?.typingFonts || []; track font) {
+              <mat-option [value]="font">{{ font }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Dictation speed (WPM)</mat-label>
+          <input matInput type="number" min="1" formControlName="dictationSpeedWpm" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Dictation duration (minutes)</mat-label>
+          <input matInput type="number" min="1" formControlName="dictationDurationMinutes" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Transcription duration (minutes)</mat-label>
+          <input matInput type="number" min="1" formControlName="transcriptionDurationMinutes" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Review duration (minutes)</mat-label>
+          <input matInput type="number" min="1" formControlName="reviewDurationMinutes" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option value="active">Active</mat-option>
+            <mat-option value="inactive">Inactive</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <p class="hint">
+        Defaults are {{ options?.defaults?.dictationSpeedWpm || 80 }} WPM,
+        {{ options?.defaults?.dictationDurationMinutes || 5 }} min dictation,
+        {{ options?.defaults?.transcriptionDurationMinutes || 40 }} min transcription, and
+        {{ options?.defaults?.reviewDurationMinutes || 2 }} min review. All values can be changed.
+      </p>
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+      <div class="actions">
+        <a mat-button routerLink="/admin/exams">Cancel</a>
+        <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+          {{ saving ? 'Saving...' : isEdit ? 'Save changes' : 'Create exam' }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</section>

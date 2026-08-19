@@ -1,0 +1,56 @@
+@if (loading) {
+  <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+} @else if (errorMessage && !config) {
+  <p class="error page-error">{{ errorMessage }}</p>
+} @else if (config) {
+  <section class="screen">
+    <div class="success" role="status">
+      <mat-icon aria-hidden="true">check_circle</mat-icon>
+      <p>Your Stenography Typing Test has been submitted successfully.</p>
+    </div>
+
+    <dl class="details">
+      <div>
+        <dt>Roll number</dt>
+        <dd>{{ config.candidate.rollNumber }}</dd>
+      </div>
+      <div>
+        <dt>Candidate name</dt>
+        <dd>{{ config.candidate.fullName }}</dd>
+      </div>
+      <div>
+        <dt>Exam name</dt>
+        <dd>{{ config.candidate.exam?.name || '—' }}</dd>
+      </div>
+      <div>
+        <dt>Language</dt>
+        <dd>{{ config.candidate.language || '—' }}</dd>
+      </div>
+      <div>
+        <dt>Typing font</dt>
+        <dd>{{ typingFontLabel }}</dd>
+      </div>
+      <div>
+        <dt>Submission time</dt>
+        <dd>{{ config.submittedAt ? (config.submittedAt | date: 'medium') : '—' }}</dd>
+      </div>
+      <div>
+        <dt>Submission status</dt>
+        <dd>{{ submissionStatus }}</dd>
+      </div>
+    </dl>
+
+    <h2>Submitted transcription</h2>
+    <div
+      class="transcript"
+      role="article"
+      aria-readonly="true"
+      [style.font-family]="selectedFont?.fontFamily"
+      [attr.lang]="selectedFont?.id === 'krutidev010' ? 'en' : 'hi'"
+    >{{ config.content || 'No transcription was entered.' }}</div>
+
+    <footer class="footer">
+      <button mat-flat-button color="primary" type="button" (click)="exit()">Exit</button>
+    </footer>
+  </section>
+}

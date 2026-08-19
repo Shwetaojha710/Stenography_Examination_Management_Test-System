@@ -1,0 +1,81 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>Candidate details</h1>
+      <p>View profile, assignment, and status.</p>
+    </div>
+    <div class="page__actions">
+      <a mat-stroked-button routerLink="/admin/candidates">Back to list</a>
+      @if (candidate) {
+        <a mat-stroked-button [routerLink]="['/admin/candidates/edit', candidate.id]">Edit</a>
+        <button
+          mat-flat-button
+          color="warn"
+          type="button"
+          [disabled]="candidate.status === 'inactive'"
+          (click)="deactivate()"
+        >
+          Deactivate
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (loading) {
+    <div class="loading">
+      <mat-spinner diameter="36"></mat-spinner>
+    </div>
+  } @else if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else if (candidate) {
+    <mat-card>
+      <div class="profile">
+        @if (candidate.photoPath) {
+          <img class="photo" [src]="candidate.photoPath" [alt]="candidate.fullName" />
+        } @else {
+          <div class="photo photo--empty">
+            <mat-icon>person</mat-icon>
+          </div>
+        }
+        <div>
+          <h2>{{ candidate.fullName }}</h2>
+          <p>{{ candidate.rollNumber }} · {{ candidate.registrationNumber || 'No registration number' }}</p>
+          <span class="status" [class.status--inactive]="candidate.status === 'inactive'">
+            {{ candidate.status | titlecase }}
+          </span>
+        </div>
+      </div>
+
+      <dl class="details">
+        <div>
+          <dt>Father name</dt>
+          <dd>{{ candidate.fatherName || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Date of birth</dt>
+          <dd>{{ candidate.dateOfBirth ? (candidate.dateOfBirth | date: 'mediumDate') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>Language</dt>
+          <dd>{{ candidate.language || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Typing font</dt>
+          <dd>{{ candidate.typingFont || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Batch</dt>
+          <dd>{{ candidate.batch ? candidate.batch.name + ' (' + candidate.batch.code + ')' : 'Unassigned' }}</dd>
+        </div>
+        <div>
+          <dt>Lab</dt>
+          <dd>{{ candidate.lab ? candidate.lab.name + ' (' + candidate.lab.code + ')' : 'Unassigned' }}</dd>
+        </div>
+        <div>
+          <dt>Seat number</dt>
+          <dd>{{ candidate.seatNumber || 'Unassigned' }}</dd>
+        </div>
+      </dl>
+    </mat-card>
+  }
+</section>

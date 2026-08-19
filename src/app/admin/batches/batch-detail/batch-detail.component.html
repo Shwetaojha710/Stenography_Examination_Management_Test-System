@@ -1,0 +1,55 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>Batch details</h1>
+      <p>View timing, capacity, and assigned candidates.</p>
+    </div>
+    <div class="page__actions">
+      <a mat-stroked-button routerLink="/admin/batches">Back to list</a>
+      @if (batch && batch.status !== 'closed') {
+        <a mat-stroked-button [routerLink]="['/admin/batches/edit', batch.id]">Edit</a>
+        <button mat-flat-button color="warn" type="button" (click)="closeBatch()">Close batch</button>
+      }
+    </div>
+  </header>
+
+  @if (loading) {
+    <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+  } @else if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else if (batch) {
+    <mat-card>
+      <h2>{{ batch.name }}</h2>
+      <p class="muted">{{ batch.code }}</p>
+      <span class="status" [class.status--inactive]="batch.status === 'closed' || batch.status === 'cancelled'">
+        {{ batch.status | titlecase }}
+      </span>
+      <dl class="details">
+        <div><dt>Exam</dt><dd>{{ batch.exam?.title || batch.exam?.name || '—' }}</dd></div>
+        <div><dt>Date</dt><dd>{{ batch.examDate || '—' }}</dd></div>
+        <div><dt>Start time</dt><dd>{{ batch.startTime || '—' }}</dd></div>
+        <div><dt>End time</dt><dd>{{ batch.endTime || '—' }}</dd></div>
+        <div><dt>Maximum candidates</dt><dd>{{ batch.maxCandidates }}</dd></div>
+        <div><dt>Assigned</dt><dd>{{ batch.candidateCount }}</dd></div>
+      </dl>
+    </mat-card>
+
+    <mat-card class="assign">
+      <h3>Assign candidates</h3>
+      <form [formGroup]="assignmentForm" (ngSubmit)="assign()">
+        <mat-selection-list formControlName="candidateIds">
+          @for (candidate of allCandidates; track candidate.id) {
+            <mat-list-option [value]="candidate.id">
+              {{ candidate.fullName }} ({{ candidate.rollNumber }})
+            </mat-list-option>
+          }
+        </mat-selection-list>
+        <div class="actions">
+          <button mat-flat-button color="primary" type="submit" [disabled]="savingAssignments || batch.status === 'closed'">
+            {{ savingAssignments ? 'Saving...' : 'Save assignments' }}
+          </button>
+        </div>
+      </form>
+    </mat-card>
+  }
+</section>

@@ -1,0 +1,88 @@
+<section class="page">
+  @if (loading) {
+    <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+  } @else if (errorMessage && !config) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else if (config) {
+    <mat-card class="card">
+      <h1>Keyboard test</h1>
+      <p class="lead">
+        Type in the box to confirm that your keyboard and selected font are working.
+        This does not start the examination.
+      </p>
+
+      <div class="toolbar">
+        <mat-form-field appearance="outline">
+          <mat-label>Font / keyboard</mat-label>
+          <mat-select [value]="selectedFont?.id" (selectionChange)="selectFont($event.value)">
+            @for (font of fonts; track font.id) {
+              <mat-option [value]="font.id">{{ font.label }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <div class="size-controls">
+          <button mat-stroked-button type="button" (click)="decreaseSize()" [disabled]="!canDecreaseSize" aria-label="Decrease font size">
+            A-
+          </button>
+          <span>{{ fontSize }}px</span>
+          <button mat-stroked-button type="button" (click)="increaseSize()" [disabled]="!canIncreaseSize" aria-label="Increase font size">
+            A+
+          </button>
+        </div>
+        <button mat-stroked-button type="button" (click)="clear()">
+          <mat-icon>backspace</mat-icon>
+          Clear
+        </button>
+      </div>
+
+      <p class="hint">
+        @if (selectedFont?.id === 'english') {
+          Use the English keyboard. Typed text should appear in English.
+        } @else if (selectedFont?.id === 'krutidev010') {
+          Use Kruti Dev 010. This font must be installed on the examination system.
+        } @else if (selectedFont?.id === 'mangal-inscript') {
+          Use the Mangal font with the Hindi Inscript keyboard.
+        } @else {
+          Use the Hindi Unicode keyboard. Typed text should appear in Devanagari.
+        }
+      </p>
+
+      <label class="sr-only" for="keyboard-area">Typing area</label>
+      <textarea
+        id="keyboard-area"
+        [value]="typedText"
+        [style.font-family]="selectedFont?.fontFamily"
+        [style.font-size.px]="fontSize"
+        [attr.lang]="selectedFont?.id === 'krutidev010' ? 'en' : 'hi'"
+        spellcheck="false"
+        placeholder="Type here to test your keyboard..."
+        (input)="onTyped($event)"
+        (keydown)="onKeyDown($event)"
+      ></textarea>
+
+      <div class="stats">
+        <span>Characters: <strong>{{ characterCount }}</strong></span>
+        <span>
+          Keyboard:
+          <strong [class.ok]="keyboardDetected">{{ keyboardDetected ? 'Input detected' : 'Waiting for input' }}</strong>
+        </span>
+        <span>Last key: <strong>{{ lastKey || '—' }}</strong></span>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="confirm()">
+        <mat-checkbox formControlName="confirmed">
+          I confirm that my keyboard is working properly.
+        </mat-checkbox>
+        @if (form.valid && !keyboardDetected && !config.keyboardConfirmedAt) {
+          <p class="error">Type at least one character to confirm keyboard input.</p>
+        }
+        @if (errorMessage) {
+          <p class="error">{{ errorMessage }}</p>
+        }
+        <button mat-flat-button color="primary" type="submit" [disabled]="!canConfirm">
+          {{ submitting ? 'Saving...' : 'Save keyboard test' }}
+        </button>
+      </form>
+    </mat-card>
+  }
+</section>

@@ -1,0 +1,106 @@
+@if (loading) {
+  <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+} @else if (errorMessage && !config) {
+  <p class="error page-error">{{ errorMessage }}</p>
+} @else if (config) {
+  <section class="screen">
+    <header class="identity">
+      @if (config.candidate.photoPath) {
+        <img class="photo" [src]="config.candidate.photoPath" [alt]="config.candidate.fullName" />
+      } @else {
+        <div class="photo photo--empty" aria-hidden="true">
+          <mat-icon>person</mat-icon>
+        </div>
+      }
+      <dl class="meta">
+        <div>
+          <dt>Candidate name</dt>
+          <dd>{{ config.candidate.fullName }}</dd>
+        </div>
+        <div>
+          <dt>Father name</dt>
+          <dd>{{ config.candidate.fatherName || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Roll number</dt>
+          <dd>{{ config.candidate.rollNumber }}</dd>
+        </div>
+        <div>
+          <dt>Exam name</dt>
+          <dd>{{ config.candidate.exam?.name || '—' }}</dd>
+        </div>
+      </dl>
+      <div class="timer" aria-live="polite">
+        <span>Remaining time</span>
+        <strong>{{ remainingLabel }}</strong>
+        @if (connectionLabel) {
+          <em class="timer-status">{{ connectionLabel }}</em>
+        }
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Font / keyboard</mat-label>
+        <mat-select [value]="selectedFont?.id" (selectionChange)="selectFont($event.value)" [disabled]="typingDisabled">
+          @for (font of fonts; track font.id) {
+            <mat-option [value]="font.id">{{ font.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <div class="size-controls">
+        <button mat-stroked-button type="button" (click)="decreaseSize()" [disabled]="typingDisabled || !canDecreaseSize" aria-label="Decrease font size">
+          A-
+        </button>
+        <span>{{ fontSize }}px</span>
+        <button mat-stroked-button type="button" (click)="increaseSize()" [disabled]="typingDisabled || !canIncreaseSize" aria-label="Increase font size">
+          A+
+        </button>
+      </div>
+      <p class="hint">
+        @if (selectedFont?.id === 'krutidev010') {
+          Use Kruti Dev 010.
+        } @else if (selectedFont?.id === 'mangal-inscript') {
+          Use Mangal with the Hindi Inscript keyboard.
+        } @else {
+          Use the Hindi Unicode keyboard.
+        }
+      </p>
+    </div>
+
+    <label class="sr-only" for="transcription-area">Transcription typing area</label>
+    <textarea
+      id="transcription-area"
+      [value]="typedText"
+      [style.font-family]="selectedFont?.fontFamily"
+      [style.font-size.px]="fontSize"
+      [attr.lang]="selectedFont?.id === 'krutidev010' ? 'en' : 'hi'"
+      [readOnly]="typingDisabled"
+      spellcheck="false"
+      placeholder="Type the dictation here..."
+      (input)="onTyped($event)"
+    ></textarea>
+
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
+
+    <footer class="footer">
+      <button mat-flat-button color="warn" type="button" (click)="endTypingTest()" [disabled]="ending || confirmSubmit">
+        {{ ending ? 'Saving...' : 'END TYPING TEST' }}
+      </button>
+    </footer>
+  </section>
+
+  @if (confirmSubmit) {
+    <div class="confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="submit-exam-title">
+      <div class="confirm-box">
+        <p id="submit-exam-title">Do you want to submit the exam?</p>
+        <div class="confirm-actions">
+          <button mat-flat-button color="primary" type="button" (click)="confirmSubmitYes()" [disabled]="ending">YES</button>
+          <button mat-stroked-button type="button" (click)="confirmSubmitNo()" [disabled]="ending">NO</button>
+        </div>
+      </div>
+    </div>
+  }
+}

@@ -1,0 +1,39 @@
+<section class="page">
+  @if (loading) {
+    <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+  } @else if (errorMessage && !content) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else if (content) {
+    <mat-card class="card">
+      <h1>Examination instructions</h1>
+      <p class="lead">
+        {{ content.examName || 'Stenography examination' }}
+        @if (content.dictationDurationMinutes || content.transcriptionDurationMinutes || content.reviewDurationMinutes) {
+          <span>
+            · Dictation {{ content.dictationDurationMinutes || '—' }} min
+            · Transcription {{ content.transcriptionDurationMinutes || '—' }} min
+            · Review {{ content.reviewDurationMinutes || '—' }} min
+          </span>
+        }
+      </p>
+
+      <ol class="instructions">
+        @for (item of content.instructionItems; track item) {
+          <li>{{ item }}</li>
+        }
+      </ol>
+
+      <form [formGroup]="form" (ngSubmit)="continue()">
+        <mat-checkbox formControlName="confirmed">
+          I have read and understood the instructions.
+        </mat-checkbox>
+        @if (errorMessage) {
+          <p class="error">{{ errorMessage }}</p>
+        }
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || submitting">
+          {{ submitting ? 'Saving...' : 'Continue' }}
+        </button>
+      </form>
+    </mat-card>
+  }
+</section>

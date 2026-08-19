@@ -1,0 +1,45 @@
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 100%;
+  padding: 2rem 1.5rem;
+}
+
+.placeholder__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mat-sys-primary) 12%, transparent);
+  color: var(--mat-sys-primary);
+
+  mat-icon {
+    font-size: 2rem;
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+p {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.placeholder__hint {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}

@@ -1,0 +1,22 @@
+<div class="candidate-shell">
+  <mat-toolbar class="candidate-toolbar">
+    <mat-icon class="candidate-toolbar__icon" aria-hidden="true">edit_note</mat-icon>
+    <span class="candidate-toolbar__title">Stenography Examination</span>
+    @if (currentUser$ | async; as user) {
+      <span class="candidate-toolbar__user">{{ user.name }}</span>
+      <button
+        mat-icon-button
+        type="button"
+        class="candidate-toolbar__logout"
+        aria-label="Logout"
+        (click)="logout()"
+      >
+        <mat-icon>logout</mat-icon>
+      </button>
+    }
+  </mat-toolbar>
+
+  <main class="candidate-content">
+    <router-outlet />
+  </main>
+</div>

@@ -1,0 +1,97 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>Exams</h1>
+      <p>Create and configure stenography examinations.</p>
+    </div>
+    <a mat-flat-button color="primary" routerLink="/admin/exams/add">
+      <mat-icon>add</mat-icon>
+      Create exam
+    </a>
+  </header>
+
+  <mat-card class="filters">
+    <form [formGroup]="filters">
+      <mat-form-field appearance="outline">
+        <mat-label>Search</mat-label>
+        <input matInput formControlName="search" placeholder="Exam name or code" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Language</mat-label>
+        <mat-select formControlName="language">
+          <mat-option value="">All</mat-option>
+          @for (language of options?.languages || []; track language) {
+            <mat-option [value]="language">{{ language }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          <mat-option value="">All</mat-option>
+          <mat-option value="active">Active</mat-option>
+          <mat-option value="inactive">Inactive</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </form>
+  </mat-card>
+
+  <mat-card class="table-card">
+    @if (loading) {
+      <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+    }
+    <table mat-table [dataSource]="exams">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Exam name</th>
+        <td mat-cell *matCellDef="let row">
+          <strong>{{ row.name }}</strong>
+          <div class="muted">{{ row.code }}</div>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="examDate">
+        <th mat-header-cell *matHeaderCellDef>Exam date</th>
+        <td mat-cell *matCellDef="let row">{{ row.examDate || '—' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="language">
+        <th mat-header-cell *matHeaderCellDef>Language</th>
+        <td mat-cell *matCellDef="let row">{{ row.language }}</td>
+      </ng-container>
+      <ng-container matColumnDef="typingFont">
+        <th mat-header-cell *matHeaderCellDef>Typing font</th>
+        <td mat-cell *matCellDef="let row">{{ row.typingFont }}</td>
+      </ng-container>
+      <ng-container matColumnDef="dictationSpeedWpm">
+        <th mat-header-cell *matHeaderCellDef>Dictation speed</th>
+        <td mat-cell *matCellDef="let row">{{ row.dictationSpeedWpm }} WPM</td>
+      </ng-container>
+      <ng-container matColumnDef="durations">
+        <th mat-header-cell *matHeaderCellDef>Durations</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.dictationDurationMinutes }} / {{ row.transcriptionDurationMinutes }} / {{ row.reviewDurationMinutes }} min
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let row">
+          <span class="status" [class.status--inactive]="!row.isActive">{{ row.status | titlecase }}</span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let row" class="actions">
+          <a mat-icon-button [routerLink]="['/admin/exams', row.id]" matTooltip="View"><mat-icon>visibility</mat-icon></a>
+          <a mat-icon-button [routerLink]="['/admin/exams/edit', row.id]" matTooltip="Edit"><mat-icon>edit</mat-icon></a>
+          <button mat-icon-button type="button" (click)="toggleActive(row)" [matTooltip]="row.isActive ? 'Deactivate' : 'Activate'">
+            <mat-icon>{{ row.isActive ? 'pause_circle' : 'play_circle' }}</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+    @if (!loading && exams.length === 0) {
+      <p class="empty">No exams found.</p>
+    }
+    <mat-paginator [length]="total" [pageIndex]="page - 1" [pageSize]="pageSize" [pageSizeOptions]="[5, 10, 20]" (page)="onPage($event)"></mat-paginator>
+  </mat-card>
+</section>

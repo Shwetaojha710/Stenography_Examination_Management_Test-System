@@ -1,0 +1,96 @@
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 860px;
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.lead,
+.hint {
+  margin: 0 0 1rem;
+  color: #52606d;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.size-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+textarea {
+  width: 100%;
+  min-height: 220px;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  resize: vertical;
+  line-height: 1.6;
+  background: #fff;
+}
+
+textarea:focus {
+  outline: 2px solid color-mix(in srgb, #3d5a80 40%, transparent);
+  border-color: #3d5a80;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.25rem;
+  color: #52606d;
+  font-size: 0.9rem;
+}
+
+.ok {
+  color: #1b5e20;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 4rem 1rem;
+}
+
+.error {
+  margin: 0;
+  color: var(--mat-sys-error);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}

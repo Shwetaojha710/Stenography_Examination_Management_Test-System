@@ -1,0 +1,39 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>{{ isEdit ? 'Edit lab' : 'Create lab' }}</h1>
+      <p>Configure laboratory name, location, and capacity.</p>
+    </div>
+    <a mat-stroked-button routerLink="/admin/labs">Back to list</a>
+  </header>
+  <mat-card>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Lab name</mat-label>
+          <input matInput formControlName="name" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Code</mat-label>
+          <input matInput formControlName="code" placeholder="Optional" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Location</mat-label>
+          <input matInput formControlName="location" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Capacity</mat-label>
+          <input matInput type="number" min="1" formControlName="capacity" />
+        </mat-form-field>
+      </div>
+      <mat-slide-toggle formControlName="isActive">Active</mat-slide-toggle>
+      @if (errorMessage) { <p class="error">{{ errorMessage }}</p> }
+      <div class="actions">
+        <a mat-button routerLink="/admin/labs">Cancel</a>
+        <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+          {{ saving ? 'Saving...' : isEdit ? 'Save changes' : 'Create lab' }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</section>

@@ -1,0 +1,12 @@
+.page { padding: 1.5rem; }
+.page__header { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; h1 { margin: 0 0 0.25rem; font-size: 1.6rem; font-weight: 500; } p { margin: 0; color: var(--mat-sys-on-surface-variant); } }
+.filters { margin-bottom: 1rem; padding: 1rem 1rem 0.25rem; form { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0.75rem; } }
+.table-card { overflow: auto; }
+.loading, .empty { display: flex; justify-content: center; padding: 2rem; }
+.status { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.8rem; background: color-mix(in srgb, #616161 16%, transparent); color: #424242; }
+.status--available { background: color-mix(in srgb, #2e7d32 16%, transparent); color: #1b5e20; }
+.status--allocated { background: color-mix(in srgb, #1565c0 16%, transparent); color: #0d47a1; }
+.status--running { background: color-mix(in srgb, #6a1b9a 16%, transparent); color: #4a148c; }
+.status--failed { background: color-mix(in srgb, #c62828 16%, transparent); color: #8e0000; }
+.status--maintenance { background: color-mix(in srgb, #ef6c00 16%, transparent); color: #e65100; }
+.actions { white-space: nowrap; text-align: right; }

@@ -1,0 +1,71 @@
+<section class="page">
+  @if (loading) {
+    <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+  } @else if (errorMessage && !profile) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else if (profile) {
+    <mat-card class="card">
+      <h1>Candidate profile</h1>
+      <p class="lead">Verify your details before starting the examination.</p>
+
+      <div class="identity">
+        @if (profile.photoPath) {
+          <img class="photo" [src]="profile.photoPath" [alt]="profile.fullName" />
+        } @else {
+          <div class="photo photo--empty" aria-hidden="true">
+            <mat-icon>person</mat-icon>
+          </div>
+        }
+        <div>
+          <h2>{{ profile.fullName }}</h2>
+          <p>{{ profile.rollNumber }}</p>
+        </div>
+      </div>
+
+      <dl class="details">
+        <div>
+          <dt>Photo</dt>
+          <dd>{{ profile.photoPath ? 'Available' : 'Not uploaded' }}</dd>
+        </div>
+        <div>
+          <dt>Roll number</dt>
+          <dd>{{ profile.rollNumber }}</dd>
+        </div>
+        <div>
+          <dt>Candidate name</dt>
+          <dd>{{ profile.fullName }}</dd>
+        </div>
+        <div>
+          <dt>Father name</dt>
+          <dd>{{ profile.fatherName || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Date of birth</dt>
+          <dd>{{ profile.dateOfBirth ? (profile.dateOfBirth | date: 'mediumDate') : '—' }}</dd>
+        </div>
+        <div>
+          <dt>Exam name</dt>
+          <dd>{{ profile.exam?.name || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Language</dt>
+          <dd>{{ profile.language || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Typing font</dt>
+          <dd>{{ profile.typingFont || '—' }}</dd>
+        </div>
+      </dl>
+
+      <form [formGroup]="form" (ngSubmit)="proceed()">
+        <mat-checkbox formControlName="confirmed">I Confirm to Proceed</mat-checkbox>
+        @if (errorMessage) {
+          <p class="error">{{ errorMessage }}</p>
+        }
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || submitting">
+          {{ submitting ? 'Saving...' : 'Proceed' }}
+        </button>
+      </form>
+    </mat-card>
+  }
+</section>

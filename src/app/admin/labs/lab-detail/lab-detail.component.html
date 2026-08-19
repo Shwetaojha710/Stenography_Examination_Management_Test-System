@@ -1,0 +1,38 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>Lab details</h1>
+      <p>View laboratory capacity, systems, and batches.</p>
+    </div>
+    <div class="page__actions">
+      <a mat-stroked-button routerLink="/admin/labs">Back to list</a>
+      @if (lab) {
+        <a mat-stroked-button [routerLink]="['/admin/labs/edit', lab.id]">Edit</a>
+      }
+    </div>
+  </header>
+  @if (loading) {
+    <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+  } @else if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else if (lab) {
+    <mat-card>
+      <h2>{{ lab.name }}</h2>
+      <p class="muted">{{ lab.code }} · {{ lab.isActive ? 'Active' : 'Inactive' }}</p>
+      <dl class="details">
+        <div><dt>Location</dt><dd>{{ lab.location || '—' }}</dd></div>
+        <div><dt>Capacity</dt><dd>{{ lab.capacity }}</dd></div>
+        <div><dt>Systems</dt><dd>{{ lab.systemCount }}</dd></div>
+        <div><dt>Batches</dt><dd>{{ lab.batchCount }}</dd></div>
+      </dl>
+      @if (lab.systems?.length) {
+        <h3>Systems</h3>
+        <ul>
+          @for (system of lab.systems; track system.id) {
+            <li>{{ system.name }} · Seat {{ system.seatNumber || '—' }} · {{ system.status }}</li>
+          }
+        </ul>
+      }
+    </mat-card>
+  }
+</section>

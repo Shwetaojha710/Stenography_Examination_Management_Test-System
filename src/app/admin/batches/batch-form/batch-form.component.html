@@ -1,0 +1,65 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>{{ isEdit ? 'Edit batch' : 'Create batch' }}</h1>
+      <p>Set exam, date, timing, and candidate capacity.</p>
+    </div>
+    <a mat-stroked-button routerLink="/admin/batches">Back to list</a>
+  </header>
+
+  <mat-card>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Batch name</mat-label>
+          <input matInput formControlName="name" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Exam</mat-label>
+          <mat-select formControlName="examId">
+            @for (exam of exams; track exam.id) {
+              <mat-option [value]="exam.id">{{ exam.title || exam.name }} ({{ exam.code }})</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Date</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="examDate" />
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Start time</mat-label>
+          <input matInput type="time" formControlName="startTime" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>End time</mat-label>
+          <input matInput type="time" formControlName="endTime" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Maximum candidates</mat-label>
+          <input matInput type="number" min="1" formControlName="maxCandidates" />
+        </mat-form-field>
+        @if (isEdit) {
+          <mat-form-field appearance="outline">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+              @for (status of statuses; track status) {
+                <mat-option [value]="status">{{ status }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        }
+      </div>
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+      <div class="actions">
+        <a mat-button routerLink="/admin/batches">Cancel</a>
+        <button mat-flat-button color="primary" type="submit" [disabled]="saving">
+          {{ saving ? 'Saving...' : isEdit ? 'Save changes' : 'Create batch' }}
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</section>

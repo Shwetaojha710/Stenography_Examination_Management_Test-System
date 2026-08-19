@@ -1,0 +1,70 @@
+<section class="page">
+  @if (loading) {
+    <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+  } @else if (errorMessage && !config) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else if (config) {
+    <mat-card class="card">
+      <h1>Exam PIN</h1>
+      <p class="lead">
+        Enter the examination PIN provided by the invigilator to start the test.
+      </p>
+
+      <dl class="details">
+        <div>
+          <dt>Roll Number</dt>
+          <dd>{{ config.rollNumber }}</dd>
+        </div>
+        <div>
+          <dt>Candidate Name</dt>
+          <dd>{{ config.fullName }}</dd>
+        </div>
+        <div>
+          <dt>Language</dt>
+          <dd>{{ config.language || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Exam Duration</dt>
+          <dd>{{ durationLabel }}</dd>
+        </div>
+      </dl>
+
+      <form [formGroup]="form" (ngSubmit)="start()">
+        <mat-form-field appearance="outline" class="pin-field">
+          <mat-label>Exam PIN</mat-label>
+          <input
+            matInput
+            type="password"
+            formControlName="pin"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="20"
+          />
+          @if (pinVerified) {
+            <mat-icon matSuffix class="ok">check_circle</mat-icon>
+          }
+        </mat-form-field>
+
+        @if (validating) {
+          <p class="hint">Verifying PIN...</p>
+        } @else if (pinError) {
+          <p class="error">{{ pinError }}</p>
+        } @else if (pinVerified && !alreadyStarted) {
+          <p class="hint ok-text">PIN verified.</p>
+        }
+
+        <mat-checkbox formControlName="declared">
+          I have listened to the audio dictation properly and my computer hardware is working properly. I am ready to begin the exam.
+        </mat-checkbox>
+
+        @if (errorMessage) {
+          <p class="error">{{ errorMessage }}</p>
+        }
+
+        <button mat-flat-button color="primary" type="submit" [disabled]="!canStart">
+          {{ submitting ? 'Starting...' : alreadyStarted ? 'Continue to exam' : 'Start' }}
+        </button>
+      </form>
+    </mat-card>
+  }
+</section>

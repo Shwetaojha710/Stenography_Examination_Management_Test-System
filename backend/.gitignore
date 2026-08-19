@@ -1,0 +1,10 @@
+node_modules/
+.env
+.pgdata/
+uploads/candidates/*
+!uploads/candidates/.gitkeep
+uploads/audio/*
+!uploads/audio/.gitkeep
+npm-debug.log
+
+

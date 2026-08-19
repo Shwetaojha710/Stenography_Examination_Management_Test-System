@@ -1,0 +1,32 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1>System details</h1>
+      <p>View system number, seat, IP address, and status.</p>
+    </div>
+    <div class="page__actions">
+      <a mat-stroked-button routerLink="/admin/systems">Back to list</a>
+      @if (system) {
+        <a mat-stroked-button [routerLink]="['/admin/systems/edit', system.id]">Edit</a>
+      }
+    </div>
+  </header>
+  @if (loading) {
+    <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+  } @else if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else if (system) {
+    <mat-card>
+      <h2>{{ system.systemNumber }}</h2>
+      <p class="muted">{{ system.lab?.name || 'Unassigned lab' }}</p>
+      <span [class]="'status status--' + system.status.toLowerCase()">{{ system.status }}</span>
+      <dl class="details">
+        <div><dt>System number</dt><dd>{{ system.systemNumber }}</dd></div>
+        <div><dt>Seat number</dt><dd>{{ system.seatNumber || '—' }}</dd></div>
+        <div><dt>IP address</dt><dd>{{ system.ipAddress || '—' }}</dd></div>
+        <div><dt>Lab</dt><dd>{{ system.lab?.name || '—' }}</dd></div>
+        <div><dt>Status</dt><dd>{{ system.status }}</dd></div>
+      </dl>
+    </mat-card>
+  }
+</section>

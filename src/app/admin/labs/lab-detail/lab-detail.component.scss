@@ -1,0 +1,9 @@
+.page { padding: 1.5rem; max-width: 860px; }
+.page__header { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; h1 { margin: 0 0 0.25rem; font-size: 1.6rem; font-weight: 500; } p { margin: 0; color: var(--mat-sys-on-surface-variant); } }
+.page__actions { display: flex; gap: 0.5rem; }
+.loading { display: flex; justify-content: center; padding: 3rem; }
+h2, h3 { margin: 1.25rem 1.25rem 0.25rem; }
+.muted { margin: 0 1.25rem; color: var(--mat-sys-on-surface-variant); }
+.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 1.25rem; margin: 0; dt { font-size: 0.8rem; color: var(--mat-sys-on-surface-variant); } dd { margin: 0.2rem 0 0; } }
+ul { margin: 0 1.25rem 1.25rem; padding-left: 1.2rem; }
+.error { color: var(--mat-sys-error); }

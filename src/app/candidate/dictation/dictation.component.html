@@ -1,0 +1,69 @@
+<section class="page">
+  @if (loading) {
+    <div class="loading"><mat-spinner diameter="36"></mat-spinner></div>
+  } @else if (errorMessage && !config) {
+    <p class="error">{{ errorMessage }}</p>
+  } @else if (config) {
+    <mat-card class="card">
+      <h1>Dictation</h1>
+      <p class="lead">
+        Listen to the stenography dictation at {{ config.dictationSpeedWpm }} WPM.
+        Playback cannot be paused, restarted, or skipped.
+      </p>
+
+      <dl class="details">
+        <div>
+          <dt>Candidate Name</dt>
+          <dd>{{ config.candidate.fullName }}</dd>
+        </div>
+        <div>
+          <dt>Roll Number</dt>
+          <dd>{{ config.candidate.rollNumber }}</dd>
+        </div>
+        <div>
+          <dt>Exam Name</dt>
+          <dd>{{ config.candidate.exam?.name || '—' }}</dd>
+        </div>
+        <div>
+          <dt>Audio status</dt>
+          <dd>{{ audioStatus }}</dd>
+        </div>
+      </dl>
+
+      <div class="timer" aria-live="polite">
+        <span class="timer-label">Remaining time</span>
+        <strong>{{ remainingLabel }}</strong>
+      </div>
+
+      @if (!config.audio) {
+        <p class="error">Dictation audio has not been uploaded for this examination. Contact the invigilator.</p>
+      } @else {
+        <div class="player" (contextmenu)="preventMenu($event)">
+          <audio
+            #player
+            [src]="config.audio.filePath"
+            preload="auto"
+            autoplay
+            (loadedmetadata)="onLoadedMetadata(player)"
+            (timeupdate)="onTimeUpdate(player)"
+            (seeking)="onSeeking(player)"
+            (ratechange)="onRateChange(player)"
+            (play)="onPlay()"
+            (pause)="onPause(player)"
+            (ended)="onEnded()"
+            (contextmenu)="preventMenu($event)"
+          ></audio>
+          @if (needsUserStart) {
+            <button mat-flat-button color="primary" type="button" (click)="beginPlayback(player)">
+              Begin dictation
+            </button>
+          }
+        </div>
+      }
+
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+    </mat-card>
+  }
+</section>
